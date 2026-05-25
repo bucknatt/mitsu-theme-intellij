@@ -4,10 +4,7 @@ import com.intellij.ide.ui.LafManager
 import com.intellij.openapi.editor.colors.EditorColorsManager
 import com.intellij.openapi.editor.colors.EditorColorsScheme
 
-/**
- * Keeps the global editor / Markdown preview scheme aligned with the active Mitsu UI theme.
- * Editor [BACKGROUND] comes from bundled Mitsu schemes (mikuBg / palette `bg`),.
- */
+/** Aligns the global editor scheme with the active Mitsu UI theme. */
 object MitsuEditorSchemes {
     private val themeToScheme = mapOf(
         "Mitsu MinimalMiku" to "Mitsu MinimalMiku",
@@ -32,8 +29,7 @@ object MitsuEditorSchemes {
         }
     }
 
-    /** True when a Mitsu UI theme is active and editor must use the paired Mitsu scheme. */
-    fun repairIfMitsuUiTheme() {
+    fun syncEditorSchemeForActiveTheme() {
         val themeName = LafManager.getInstance().currentUIThemeLookAndFeel?.name ?: return
         if (!MitsuThemeIds.isMitsuThemeName(themeName)) return
         applyForTheme(themeName)

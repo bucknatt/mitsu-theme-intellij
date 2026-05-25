@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { modeFiles } from "./mode-files.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -12,16 +13,9 @@ const computed = JSON.parse(
   readFileSync(join(root, "src/main/resources/palette/computed-tokens.json"), "utf8"),
 );
 
-const modeFiles = {
-  MinimalMiku: "minimal-miku",
-  Concert: "concert",
-  NightNeon: "night-neon",
-  SnowMiku: "snow-miku",
-};
-
-function deepMergeUi(base, patch) {
+function deepMergeUi(base, overrides) {
   const out = { ...base };
-  for (const [key, val] of Object.entries(patch)) {
+  for (const [key, val] of Object.entries(overrides)) {
     if (val && typeof val === "object" && !Array.isArray(val) && out[key]) {
       out[key] = { ...out[key], ...val };
     } else {
@@ -31,7 +25,7 @@ function deepMergeUi(base, patch) {
   return out;
 }
 
-function minimalMikuUiPatch() {
+function minimalMikuUiOverrides() {
   return {
     ui: {
       EditorTabs: {
@@ -61,7 +55,7 @@ function minimalMikuUiPatch() {
   };
 }
 
-function concertMikuUiPatch() {
+function concertMikuUiOverrides() {
   return {
     ui: {
       EditorTabs: {
@@ -97,7 +91,7 @@ function concertMikuUiPatch() {
   };
 }
 
-function nightNeonUiPatch(tokens) {
+function nightNeonUiOverrides(tokens) {
   return {
     ui: {
       Component: {
@@ -128,7 +122,7 @@ function nightNeonUiPatch(tokens) {
 }
 
 /** SnowMiku: tame dominant blue — use muted sky for chrome, frost cyan for highlights */
-function snowMikuBlueBalanceUi(tokens) {
+function snowMikuUiOverrides(tokens) {
   return {
     colors: {
       mikuSky: tokens.skyMuted,
@@ -184,7 +178,7 @@ function uiTheme(modeName, tokens) {
   return {
     name: display,
     dark: true,
-    author: "naetty",
+    author: "bucknatt",
     editorScheme: `/colors/${modeFiles[modeName]}.xml`,
     colors: {
       mikuBg: tokens.bg,
@@ -555,11 +549,11 @@ function modeWallpaper(fileBase) {
   };
 }
 
-const modeUiPatches = {
-  MinimalMiku: minimalMikuUiPatch,
-  Concert: concertMikuUiPatch,
-  NightNeon: (t) => nightNeonUiPatch(t),
-  SnowMiku: (t) => snowMikuBlueBalanceUi(t),
+const modeUiOverrides = {
+  MinimalMiku: minimalMikuUiOverrides,
+  Concert: concertMikuUiOverrides,
+  NightNeon: (t) => nightNeonUiOverrides(t),
+  SnowMiku: (t) => snowMikuUiOverrides(t),
 };
 
 const themesDir = join(root, "src/main/resources/themes");
@@ -570,17 +564,17 @@ mkdirSync(colorsDir, { recursive: true });
 for (const [modeName, fileBase] of Object.entries(modeFiles)) {
   const tokens = computed.modes[modeName];
   let theme = uiTheme(modeName, tokens);
-  const patchFn = modeUiPatches[modeName];
-  if (patchFn) {
-    const patch = typeof patchFn === "function" ? patchFn(tokens) : patchFn;
+  const overrideFn = modeUiOverrides[modeName];
+  if (overrideFn) {
+    const overrides = typeof overrideFn === "function" ? overrideFn(tokens) : overrideFn;
     theme = {
       ...theme,
-      ...(patch.colors ? { colors: { ...theme.colors, ...patch.colors } } : {}),
-      ui: deepMergeUi(theme.ui, patch.ui ?? {}),
-      icons: patch.icons
+      ...(overrides.colors ? { colors: { ...theme.colors, ...overrides.colors } } : {}),
+      ui: deepMergeUi(theme.ui, overrides.ui ?? {}),
+      icons: overrides.icons
         ? {
             ...theme.icons,
-            ColorPalette: { ...theme.icons.ColorPalette, ...patch.icons.ColorPalette },
+            ColorPalette: { ...theme.icons.ColorPalette, ...overrides.icons.ColorPalette },
           }
         : theme.icons,
     };

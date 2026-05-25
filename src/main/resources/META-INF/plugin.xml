@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>dev.cachy.mitsu.theme</id>
   <name>Mitsu Theme</name>
-  <vendor url="https://github.com/naetty/mitsu-theme-intellij">naetty</vendor>
+  <vendor url="https://github.com/bucknatt/mitsu-theme-intellij">bucknatt</vendor>
   <category>UI</category>
 
   <depends>com.intellij.modules.platform</depends>

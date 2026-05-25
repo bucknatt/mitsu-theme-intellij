@@ -10,4 +10,7 @@ object MitsuThemeIds {
     val PROVIDER_IDS = listOf(MINIMAL, CONCERT, NIGHT_NEON, SNOW_MIKU)
 
     fun isMitsuThemeName(name: String): Boolean = name.startsWith("Mitsu ")
+
+    fun modeNameFromLafName(name: String): String? =
+        if (isMitsuThemeName(name)) name.removePrefix("Mitsu ") else null
 }

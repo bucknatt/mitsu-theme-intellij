@@ -4,6 +4,7 @@
 build/
 out/
 *.log
+.kotlin/
 .DS_Store
 
 # Project exclude paths

@@ -26,7 +26,7 @@ object MitsuLafFontCache {
         "TitledBorder.font", "ToolBar.font", "ToolTip.font", "Tree.font",
     )
 
-    fun repairIfMitsuTheme() {
+    fun syncUiFontsForActiveTheme() {
         if (applying) return
         val lafManager = LafManager.getInstance()
         val theme = lafManager.currentUIThemeLookAndFeel ?: return
@@ -40,7 +40,7 @@ object MitsuLafFontCache {
             seedFromBuiltInReference(lafManager, stored, theme.id)
             UISettings.getInstance().fireUISettingsChanged()
             lafManager.updateUI()
-            MitsuEditorSchemes.repairIfMitsuUiTheme()
+            MitsuEditorSchemes.syncEditorSchemeForActiveTheme()
         } finally {
             applying = false
         }

@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execSync } from "node:child_process";
+import { modeFiles } from "./mode-files.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -17,13 +18,6 @@ const palette = JSON.parse(
 const computed = JSON.parse(
   readFileSync(join(root, "src/main/resources/palette/computed-tokens.json"), "utf8"),
 );
-
-const modeFiles = {
-  MinimalMiku: "minimal-miku",
-  Concert: "concert",
-  NightNeon: "night-neon",
-  SnowMiku: "snow-miku",
-};
 
 /** 16:9 landscape wallpaper (matches typical editor aspect). */
 const LANDSCAPE_W = 960;
@@ -116,13 +110,4 @@ for (const [modeName, fileBase] of Object.entries(modeFiles)) {
   } else {
     console.log("Generated", svgPath);
   }
-}
-
-// Keep legacy Concert path in sync
-if (hasRsvg()) {
-  const concertPng = join(outDir, "concert-stage.png");
-  execSync(
-    `rsvg-convert -w ${PNG_W} -h ${PNG_H} "${join(outDir, "concert-stage-concert.svg")}" -o "${concertPng}"`,
-    { stdio: "inherit" },
-  );
 }

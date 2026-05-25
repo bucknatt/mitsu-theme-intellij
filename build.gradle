@@ -45,6 +45,7 @@ tasks.named('patchPluginXml') {
     '''.stripIndent().trim()
     changeNotes = '''
         <ul>
+          <li>0.4.0 — Project cleanup: remove legacy backgrounds, clearer sync naming, shared mode map, author bucknatt.</li>
           <li>0.3.9 — Dashboard: goal input matches button height; controls stacked in one column.</li>
           <li>0.3.8 — Fix Gradle builds on Java 26 (Kotlin 2.3.20).</li>
           <li>0.3.7 — Dashboard quotes wrap to full text; landscape concert-stage wallpapers with more transparency.</li>

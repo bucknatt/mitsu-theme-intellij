@@ -12,18 +12,17 @@ class MitsuLafListener : AppLifecycleListener {
         LafManager.getInstance().addLafManagerListener(
             LafManagerListener {
                 ApplicationManager.getApplication().invokeLater {
-                    MitsuLafFontCache.repairIfMitsuTheme()
+                    MitsuLafFontCache.syncUiFontsForActiveTheme()
                     MitsuDashboardRefresh.fire()
                 }
             },
         )
-        scheduleRepairs()
+        scheduleDeferredFontSync()
     }
 
-    /** LafManager finishes theme setup after cold start; retry cache clear + Appearance refresh. */
-    private fun scheduleRepairs() {
+    private fun scheduleDeferredFontSync() {
         val app = ApplicationManager.getApplication()
-        val run = Runnable { app.invokeLater { MitsuLafFontCache.repairIfMitsuTheme() } }
+        val run = Runnable { app.invokeLater { MitsuLafFontCache.syncUiFontsForActiveTheme() } }
         app.invokeLater(run)
         val scheduler = AppExecutorUtil.getAppScheduledExecutorService()
         for (delayMs in listOf(500L, 1500L, 4000L)) {
