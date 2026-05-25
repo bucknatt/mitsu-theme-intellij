@@ -1,0 +1,67 @@
+plugins {
+    id 'java'
+    id 'org.jetbrains.kotlin.jvm'
+    id 'org.jetbrains.intellij.platform'
+}
+
+group = providers.gradleProperty('pluginGroup').get()
+version = providers.gradleProperty('pluginVersion').get()
+
+repositories {
+    mavenCentral()
+    intellijPlatform {
+        defaultRepositories()
+    }
+}
+
+kotlin {
+    jvmToolchain(21)
+}
+
+dependencies {
+    intellijPlatform {
+        intellijIdeaCommunity(providers.gradleProperty('platformVersion').get())
+    }
+}
+
+intellijPlatform {
+    buildSearchableOptions = false
+    pluginConfiguration {
+        id = providers.gradleProperty('pluginGroup').get()
+        name = providers.gradleProperty('pluginName').get()
+        version = providers.gradleProperty('pluginVersion').get()
+        ideaVersion {
+            sinceBuild = providers.gradleProperty('pluginSinceBuild')
+            def until = providers.gradleProperty('pluginUntilBuild').orNull?.trim()
+            untilBuild = (until == null || until.isEmpty()) ? null : until
+        }
+    }
+}
+
+tasks.named('patchPluginXml') {
+    pluginDescription = '''
+        Unofficial Hatsune Miku–inspired theme pack for IntelliJ-based IDEs.
+        Four modes: MinimalMiku, Concert, NightNeon, and SnowMiku.
+    '''.stripIndent().trim()
+    changeNotes = '''
+        <ul>
+          <li>0.3.9 — Dashboard: goal input matches button height; controls stacked in one column.</li>
+          <li>0.3.8 — Fix Gradle builds on Java 26 (Kotlin 2.3.20).</li>
+          <li>0.3.7 — Dashboard quotes wrap to full text; landscape concert-stage wallpapers with more transparency.</li>
+          <li>0.3.6 — Dashboard polish; LafManager font-cache repair; keep Mitsu editor schemes (not Darcula); built-in fonts only.</li>
+          <li>0.3.5 — Clear LafManager font cache for Mitsu themes; re-apply built-in Appearance fonts (no custom fonts).</li>
+          <li>0.3.4 — Restore editorScheme link so Markdown README preview uses Mitsu colors again.</li>
+          <li>0.3.3 — Fix small UI fonts: decouple editor scheme, refresh Appearance fonts after theme apply.</li>
+          <li>0.3.2 — Fix UI font scale with Mitsu themes; dashboard relayout on theme change.</li>
+          <li>0.3.1 — Equalizer animation restored; compact dashboard removed.</li>
+          <li>0.3.0 — Rich Miku dashboard: persistent goals, quick actions, live refresh, polish.</li>
+          <li>0.2.2 — Empty-frame backgrounds for MinimalMiku and Concert.</li>
+          <li>0.2.1 — Fix empty-frame background paths for NightNeon and SnowMiku.</li>
+          <li>0.2.0 — Miku signatures: per-mode identity, ASCII presets, dashboard, settings, welcome notification.</li>
+          <li>0.1.4 — SnowMiku: balance blue via muted sky and frost accents.</li>
+          <li>0.1.2 — Light default text on dark backgrounds (editor, Markdown, UI labels).</li>
+          <li>0.1.1 — Remove upper IDE build cap; compatible with 261+ (2026.1).</li>
+          <li>0.1.0 — Initial release with four Mitsu theme modes and paired editor color schemes.</li>
+        </ul>
+    '''.stripIndent().trim()
+}

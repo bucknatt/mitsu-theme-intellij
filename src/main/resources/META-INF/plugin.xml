@@ -1,0 +1,59 @@
+<idea-plugin>
+  <id>dev.cachy.mitsu.theme</id>
+  <name>Mitsu Theme</name>
+  <vendor url="https://github.com/naetty/mitsu-theme-intellij">naetty</vendor>
+  <category>UI</category>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <description><![CDATA[
+    <p>Unofficial Hatsune Miku–inspired theme pack for IntelliJ-based IDEs.</p>
+    <p>Four modes: MinimalMiku, Concert, NightNeon, and SnowMiku.</p>
+    <p><b>Install:</b> Settings → Appearance → Theme → pick a Mitsu variant.</p>
+    <p><b>Miku signatures:</b> per-mode palettes, ASCII dashboard presets, rotating quotes, status bar mode, optional frame backgrounds.</p>
+    <p><b>Commands:</b> Open Miku dashboard.</p>
+    <p>Fan-inspired visuals and original ASCII only — not official Crypton Future Media artwork or audio.</p>
+  ]]></description>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="a7f3c201-4b5e-4d8a-9f12-000000000001" path="/themes/minimal-miku.theme.json" targetUi="new"/>
+    <themeProvider id="a7f3c201-4b5e-4d8a-9f12-000000000002" path="/themes/concert.theme.json" targetUi="new"/>
+    <themeProvider id="a7f3c201-4b5e-4d8a-9f12-000000000003" path="/themes/night-neon.theme.json" targetUi="new"/>
+    <themeProvider id="a7f3c201-4b5e-4d8a-9f12-000000000004" path="/themes/snow-miku.theme.json" targetUi="new"/>
+
+    <bundledColorScheme path="/colors/minimal-miku" id="Mitsu MinimalMiku"/>
+    <bundledColorScheme path="/colors/concert" id="Mitsu Concert"/>
+    <bundledColorScheme path="/colors/night-neon" id="Mitsu NightNeon"/>
+    <bundledColorScheme path="/colors/snow-miku" id="Mitsu SnowMiku"/>
+
+    <applicationService serviceImplementation="dev.cachy.mitsu.MitsuSettings"/>
+
+    <applicationConfigurable
+        parentId="tools"
+        instance="dev.cachy.mitsu.MitsuConfigurable"
+        id="dev.cachy.mitsu.settings"
+        displayName="Mitsu Theme"/>
+
+    <notificationGroup id="Mitsu Theme" displayType="BALLOON"/>
+
+    <postStartupActivity implementation="dev.cachy.mitsu.MitsuWelcomeActivity"/>
+
+    <applicationListeners>
+      <listener class="dev.cachy.mitsu.MitsuLafListener"
+                topic="com.intellij.ide.AppLifecycleListener"/>
+    </applicationListeners>
+
+    <statusBarWidgetFactory id="MitsuStatusBar" implementation="dev.cachy.mitsu.MitsuStatusBarWidgetFactory"/>
+    <toolWindow factoryClass="dev.cachy.mitsu.MitsuDashboardToolWindowFactory" id="Mitsu Dashboard"
+                anchor="right" icon="/icons/mitsu-dashboard.svg"/>
+  </extensions>
+
+  <actions>
+    <action id="Mitsu.OpenDashboard" class="dev.cachy.mitsu.OpenMitsuDashboardAction"
+            text="Open Miku Dashboard" description="Open the Mitsu dashboard tool window">
+      <synonym text="miku"/>
+      <synonym text="dashboard"/>
+      <add-to-group group-id="MainMenuTools" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#0b0e14"/>
+  <defs>
+    <radialGradient id="spotSun" cx="0.5" cy="1" r="0.9">
+      <stop offset="0%" stop-color="#fee440" stop-opacity="0.26"/>
+      <stop offset="55%" stop-color="#ff4da6" stop-opacity="0.117"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spotPink" cx="0.18" cy="1" r="0.72">
+      <stop offset="0%" stop-color="#ff4da6" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spotCyan" cx="0.82" cy="1" r="0.72">
+      <stop offset="0%" stop-color="#00c9db" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#00e5ff" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#spotSun)" filter="url(#glow)"/>
+  <rect width="960" height="540" fill="url(#spotPink)" filter="url(#glow)"/>
+  <rect width="960" height="540" fill="url(#spotCyan)" filter="url(#glow)"/>
+  <g stroke="#00e5ff" stroke-opacity="0.09" stroke-width="1.2">
+    <path d="M480 540 L96 0 M480 540 L480 0 M480 540 L864 0"/>
+  </g>
+</svg>

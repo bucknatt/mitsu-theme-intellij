@@ -1,0 +1,62 @@
+{
+  "attribution": "Base palette from Color-Hex 19601 — https://www.color-hex.com/color-palette/19601",
+  "base": {
+    "charcoal": "#373b3e",
+    "coolGray": "#bec8d1",
+    "mikuTeal": "#86cecb",
+    "deepTeal": "#137a7f",
+    "magenta": "#e12885"
+  },
+  "pop": {
+    "cyan": "#40e0d0",
+    "cyanHot": "#00e5ff",
+    "tealDeep": "#00afb9",
+    "pinkHot": "#ff007f",
+    "pinkSoft": "#ff66cc",
+    "pinkMuted": "#f15bb5",
+    "sun": "#fee440",
+    "sunHot": "#ffff00",
+    "violet": "#9b5de5",
+    "plum": "#540d6e",
+    "sky": "#00bbf9",
+    "navy": "#0081a7"
+  },
+  "modes": {
+    "MinimalMiku": {
+      "bg": "#12151a",
+      "secondary": "#1f252c",
+      "text": "#bec8d1",
+      "accent": "#40e0d0",
+      "pop": "#ff007f",
+      "glow": "#7df5e8",
+      "border": "#3d4a5c"
+    },
+    "Concert": {
+      "bg": "#0f141c",
+      "secondary": "#171f2e",
+      "text": "#eef4fc",
+      "accent": "#5cefff",
+      "pop": "#ff62c6",
+      "glow": "#e8fff8",
+      "border": "#4a3d6e"
+    },
+    "NightNeon": {
+      "bg": "#0b0e14",
+      "secondary": "#141a22",
+      "text": "#d6e6f8",
+      "accent": "#00c4d4",
+      "pop": "#ff4da6",
+      "glow": "#00e5ff",
+      "border": "#5a3d8a"
+    },
+    "SnowMiku": {
+      "bg": "#1e2830",
+      "secondary": "#2a3540",
+      "text": "#e8f4fc",
+      "accent": "#9ee8e0",
+      "pop": "#ff99dd",
+      "glow": "#b8fff8",
+      "border": "#6a8a9a"
+    }
+  }
+}

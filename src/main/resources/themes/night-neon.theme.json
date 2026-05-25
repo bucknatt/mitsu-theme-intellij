@@ -1,0 +1,267 @@
+{
+  "name": "Mitsu NightNeon",
+  "dark": true,
+  "author": "naetty",
+  "editorScheme": "/colors/night-neon.xml",
+  "colors": {
+    "mikuBg": "#0b0e14",
+    "mikuSecondary": "#141a22",
+    "mikuText": "#d6e6f8",
+    "mikuMuted": "#8e99a4",
+    "mikuAccent": "#00c9db",
+    "mikuPop": "#ff4da6",
+    "mikuGlow": "#00e5ff",
+    "mikuBorder": "#4c3272",
+    "mikuSun": "#fee440",
+    "mikuTeal": "#40e0d0",
+    "mikuPink": "#ff66cc",
+    "mikuViolet": "#9b5de5",
+    "mikuSky": "#00bbf9",
+    "mikuOnAccent": "#1a1620",
+    "mikuSelection": "#09333c",
+    "mikuSelectionInactive": "#11161e"
+  },
+  "ui": {
+    "*": {
+      "background": "mikuBg",
+      "foreground": "mikuText",
+      "infoForeground": "mikuMuted",
+      "selectionBackground": "mikuSelection",
+      "selectionForeground": "mikuText",
+      "selectionInactiveBackground": "mikuSelectionInactive",
+      "inactiveForeground": "mikuMuted",
+      "inactiveBackground": "mikuSecondary",
+      "hoverBackground": "mikuSelection",
+      "disabledBackground": "mikuSecondary",
+      "disabledForeground": "mikuMuted",
+      "separatorColor": "mikuBorder",
+      "borderColor": "mikuBorder"
+    },
+    "ActionButton": {
+      "background": "mikuSecondary",
+      "foreground": "mikuAccent",
+      "hoverBackground": "mikuSelection",
+      "hoverBorderColor": "mikuAccent"
+    },
+    "Borders": {
+      "color": "mikuBorder"
+    },
+    "Button": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "startBackground": "mikuSecondary",
+      "endBackground": "mikuSecondary",
+      "startBorderColor": "mikuBorder",
+      "endBorderColor": "mikuBorder"
+    },
+    "Button.default": {
+      "foreground": "mikuOnAccent",
+      "startBackground": "mikuAccent",
+      "endBackground": "mikuAccent",
+      "startBorderColor": "mikuAccent",
+      "endBorderColor": "mikuAccent"
+    },
+    "CheckBox": {
+      "background": "mikuBg",
+      "foreground": "mikuText",
+      "disabledText": "mikuMuted"
+    },
+    "ComboBox": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "nonEditableBackground": "mikuSecondary"
+    },
+    "Component": {
+      "borderColor": "mikuBorder",
+      "focusedBorderColor": "#00e5ff"
+    },
+    "Editor": {
+      "background": "mikuBg",
+      "foreground": "mikuText",
+      "selectionBackground": "mikuSelection",
+      "selectionForeground": "mikuText"
+    },
+    "EditorTabs": {
+      "background": "mikuBg",
+      "foreground": "mikuMuted",
+      "selectedForeground": "#00e5ff",
+      "selectedBackground": "mikuSecondary",
+      "underlineColor": "#ff007f",
+      "underlinedTabBackground": "mikuSecondary",
+      "inactiveColoredFileBackground": "mikuBg",
+      "hoverBackground": "mikuSelection",
+      "borderColor": "#4c3272"
+    },
+    "EditorGutter": {
+      "background": "mikuBg",
+      "lineNumberColor": "mikuMuted",
+      "selectedLineNumberColor": "mikuAccent"
+    },
+    "Label": {
+      "foreground": "mikuText",
+      "background": "mikuBg",
+      "disabledForeground": "mikuMuted"
+    },
+    "EditorPane": {
+      "background": "mikuBg",
+      "foreground": "mikuText",
+      "selectionBackground": "mikuSelection"
+    },
+    "TextArea": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "selectionBackground": "mikuSelection"
+    },
+    "TextPane": {
+      "background": "mikuBg",
+      "foreground": "mikuText"
+    },
+    "List": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "selectionBackground": "mikuSelection",
+      "selectionForeground": "mikuText",
+      "hoverBackground": "mikuSelection"
+    },
+    "Menu": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "selectionBackground": "mikuSelection",
+      "selectionForeground": "mikuText"
+    },
+    "Panel": {
+      "background": "mikuBg",
+      "foreground": "mikuText"
+    },
+    "Popup": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "borderColor": "mikuBorder"
+    },
+    "ProgressBar": {
+      "progressColor": "#00e5ff",
+      "indeterminateStartColor": "mikuAccent",
+      "indeterminateEndColor": "#ff007f",
+      "trackColor": "mikuSecondary"
+    },
+    "ScrollBar": {
+      "background": "mikuBg",
+      "thumb": "mikuBorder",
+      "thumbHovered": "mikuAccent",
+      "thumbPressed": "mikuPop"
+    },
+    "Separator": {
+      "separatorColor": "mikuBorder"
+    },
+    "StatusBar": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "borderColor": "mikuBorder"
+    },
+    "TabbedPane": {
+      "background": "mikuBg",
+      "foreground": "mikuMuted",
+      "selectedForeground": "mikuAccent",
+      "selectedBackground": "mikuSecondary",
+      "underlineColor": "mikuAccent",
+      "hoverColor": "mikuSelection"
+    },
+    "Table": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "selectionBackground": "mikuSelection",
+      "selectionForeground": "mikuText",
+      "gridColor": "mikuBorder"
+    },
+    "TextField": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "selectionBackground": "mikuSelection",
+      "selectionForeground": "mikuText"
+    },
+    "ToolWindow": {
+      "background": "mikuSecondary",
+      "headerBackground": "mikuBg",
+      "headerForeground": "mikuText",
+      "headerBorderColor": "mikuBorder"
+    },
+    "Tree": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "selectionBackground": "mikuSelection",
+      "selectionForeground": "mikuText",
+      "selectionInactiveBackground": "mikuSelectionInactive",
+      "hoverBackground": "mikuSelection"
+    },
+    "Link": {
+      "activeForeground": "mikuSky",
+      "hoverForeground": "mikuPop",
+      "pressedForeground": "mikuAccent",
+      "visitedForeground": "mikuViolet"
+    },
+    "Console": {
+      "background": "mikuBg",
+      "foreground": "mikuText",
+      "errorForeground": "mikuPop",
+      "userInputBackground": "mikuSecondary",
+      "userInputForeground": "mikuAccent"
+    },
+    "DebuggerTabs": {
+      "selectedBackground": "mikuSecondary",
+      "underlinedTabBackground": "mikuSecondary",
+      "underlineColor": "mikuAccent"
+    },
+    "Notification": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "borderColor": "mikuBorder"
+    },
+    "MainWindow": {
+      "background": "mikuBg",
+      "borderColor": "mikuBorder"
+    },
+    "NavBar": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText"
+    },
+    "SearchField": {
+      "background": "mikuSecondary",
+      "foreground": "mikuText",
+      "borderColor": "mikuBorder"
+    },
+    "SpeedSearch": {
+      "background": "mikuSecondary",
+      "foreground": "#00e5ff",
+      "borderColor": "#00e5ff"
+    }
+  },
+  "icons": {
+    "ColorPalette": {
+      "Actions.Blue": "#00e5ff",
+      "Actions.Green": "#40e0d0",
+      "Actions.Red": "#ff007f",
+      "Actions.Yellow": "#fee440",
+      "Actions.Grey": "#373b3e",
+      "Objects.Blue": "#00e5ff",
+      "Objects.Green": "#00afb9",
+      "Objects.Red": "#ff007f",
+      "Objects.Yellow": "#fee440",
+      "Objects.Purple": "#9b5de5",
+      "Objects.Pink": "#ff66cc",
+      "Objects.Grey": "#bec8d1",
+      "Objects.BlackText": "#d6e6f8"
+    }
+  },
+  "background": {
+    "image": "./backgrounds/concert-stage-night-neon.png",
+    "transparency": 38,
+    "fill": "scale",
+    "anchor": "center"
+  },
+  "emptyFrameBackground": {
+    "image": "./backgrounds/concert-stage-night-neon.png",
+    "transparency": 42,
+    "fill": "scale",
+    "anchor": "center"
+  }
+}

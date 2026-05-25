@@ -1,0 +1,46 @@
+{
+  // Light foreground on dark background (standard dark-mode readability) for this repo.
+  "editor.foreground": "#bec8d1",
+  "foreground": "#bec8d1",
+  "markdown.preview.foregroundColor": "#bec8d1",
+  "markdown.preview.backgroundColor": "#12151a",
+  "markdown.preview.textLinkForeground": "#00bbf9",
+  "markdown.preview.codeBackground": "#1f252c",
+  "markdown.preview.tableBorderColor": "#3d4a5c",
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": [
+          "text.html.markdown",
+          "meta.paragraph.markdown",
+          "markup.list.markdown",
+          "string.other.link.title.markdown",
+          "punctuation.definition.list.begin.markdown"
+        ],
+        "settings": {
+          "foreground": "#bec8d1"
+        }
+      },
+      {
+        "scope": "markup.heading.markdown",
+        "settings": {
+          "foreground": "#40e0d0",
+          "fontStyle": "bold"
+        }
+      },
+      {
+        "scope": ["markup.bold.markdown", "markup.italic.markdown"],
+        "settings": {
+          "foreground": "#e8f4fc"
+        }
+      },
+      {
+        "scope": "markup.inline.raw.string.markdown",
+        "settings": {
+          "foreground": "#00e5ff",
+          "background": "#1f252c"
+        }
+      }
+    ]
+  }
+}
