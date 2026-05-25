@@ -7,7 +7,6 @@ import com.intellij.notification.NotificationType
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.startup.ProjectActivity
-import com.intellij.openapi.wm.ToolWindowManager
 import com.intellij.util.concurrency.AppExecutorUtil
 
 class MitsuWelcomeActivity : ProjectActivity {
@@ -27,7 +26,7 @@ class MitsuWelcomeActivity : ProjectActivity {
             notification.addAction(
                 object : NotificationAction("Open Miku Dashboard") {
                     override fun actionPerformed(e: AnActionEvent, notification: Notification) {
-                        ToolWindowManager.getInstance(project).getToolWindow("Mitsu Dashboard")?.activate(null)
+                        MitsuDashboard.open(project)
                     }
                 },
             )
